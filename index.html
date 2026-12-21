@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- ===== البحث (SEO) =====
+     العنوان والوصف هما اللي يطلعوا في نتائج جوجل. الاسم في الأول لأن أغلب البحث يكون بالاسم. -->
+<title>سالم الفرجاني | DOT - تصميم وتطوير مواقع في بنغازي، ليبيا</title>
+<meta name="description" content="سالم الفرجاني (Salem Alfarjani) مطوّر مواقع وأنظمة ويب في بنغازي، ليبيا. DOT تصمم وتبرمج مواقع تعريفية ومنصات كاملة وتطبيقات ويب، مثل منصة هاتلي للتوصيل.">
+<meta name="author" content="سالم الفرجاني">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- لما يتحدد الدومين: فك التعليق وحط الرابط الكامل، وزيده في og:url وفي "url" تحت
+<link rel="canonical" href="https://الدومين/">
+<meta property="og:url" content="https://الدومين/">
+<meta property="og:image" content="https://الدومين/og.png"> صورة 1200×630 -->
+<meta name="theme-color" id="themeColor" content="#10151f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DOT">
+<meta property="og:locale" content="ar_LY">
+<meta property="og:title" content="سالم الفرجاني | DOT - تصميم وتطوير مواقع في ليبيا">
+<meta property="og:description" content="مواقع تعريفية ومنصات متكاملة، من الفكرة حتى إطلاق الموقع على نطاقك الخاص.">
+<meta name="twitter:card" content="summary">
+<!-- بيانات منظمة: تعرّف جوجل إن الاسم بكل كتاباته، وDOT، وبنغازي كلهم نفس الشخص والموقع.
+     لما يجهزوا حساباتك زيد روابطها في "sameAs" (فيسبوك، GitHub، لينكدإن...) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "#salem",
+      "name": "سالم الفرجاني",
+      "alternateName": ["Salem Alfarjani", "Salem Al-Farjani", "Salem Elfarjani", "سالم فرجاني"],
+      "jobTitle": "مطوّر مواقع وأنظمة ويب",
+      "address": { "@type": "PostalAddress", "addressLocality": "بنغازي", "addressCountry": "LY" },
+      "knowsAbout": ["تصميم مواقع", "تطوير مواقع", "تطبيقات ويب PWA", "Next.js", "NestJS", "PostgreSQL"]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "#dot",
+      "name": "DOT",
+      "alternateName": ["دوت", "Salem Dev"],
+      "description": "تصميم وتطوير مواقع تعريفية ومنصات وأنظمة ويب وتطبيقات ويب في ليبيا.",
+      "founder": { "@id": "#salem" },
+      "areaServed": { "@type": "Country", "name": "ليبيا" },
+      "address": { "@type": "PostalAddress", "addressLocality": "بنغازي", "addressCountry": "LY" },
+      "serviceType": ["تصميم مواقع", "برمجة أنظمة ويب", "تطبيقات ويب", "تطوير وإصلاح مواقع", "دومين واستضافة"]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312161d'/%3E%3Cpath d='M16 7l9 9-9 9-9-9z' fill='%2345c08a'/%3E%3C/svg%3E">
+<script>
+  // الداكن هو الافتراضي (data-theme فوق). اللي اختار الفاتح قبل يرجعله، قبل رسم الصفحة باش ما تومضش
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('dot-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Almarai:wght@400;700&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* الألوان: كل لون عنده وظيفة وحدة.
+     الكحلي = زر تضغط عليه.  الأخضر = مختار أو تم.  الباقي أبيض ورمادي وحبر. */
+  :root{
+    --bg:#fff;--soft:#f4f6f8;--ink:#12161d;--muted:#535c69;--line:#dde2e8;--field:#7d8795;
+    --btn:#16294d;--btn-hover:#0c1a35;--on-btn:#fff;
+    --ok:#1b8f5a;--on-ok:#fff;--ok-soft:#eef7f2;
+    --visit:#d9eee3;--visit-ink:#0d3b26;--visit-hover:#16784b;
+    --navy:#16294d;--on-navy:#fff;--navy-muted:#c3cde0;
+    --focus:var(--btn);
+    color-scheme:light;
+  }
+  [data-theme="dark"]{
+    --bg:#10151f;--soft:#18202d;--ink:#eef1f6;--muted:#a9b2c0;--line:#2c3645;--field:#75808f;
+    --btn:#e6ecf8;--btn-hover:#fff;--on-btn:#16294d;
+    --ok:#45c08a;--on-ok:#0b1a13;--ok-soft:#16291f;
+    --visit:#1f4433;--visit-ink:#e3f5ec;
+    --focus:var(--btn);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:'Figtree','Almarai',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.85;overflow-x:clip}
+  button,input,textarea{font:inherit;color:inherit}
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  ul,ol{list-style:none}
+  h1,h2,h3{font-family:'Alexandria','Almarai',sans-serif;font-weight:500;text-wrap:balance}
+  h1{font-size:clamp(31px,4vw,54px);line-height:1.42;font-weight:600}
+  h2{font-size:clamp(26px,2.8vw,38px);line-height:1.5}
+  h3{font-size:19px;line-height:1.6}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1200px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+  section{padding-block:clamp(60px,7.5vw,108px)}
+  .skip{position:absolute;right:16px;top:-80px;z-index:60;background:var(--btn);color:var(--on-btn);padding:10px 18px;border-radius:8px}
+  .skip:focus{top:12px}
+
+  /* النقطة المعيّنة: علامة dot، ومقياس الخطاط العربي. الشعار ومراحل العمل بس */
+  .nuqta{display:inline-block;flex:none;width:.4em;height:.4em;background:var(--ok);transform:rotate(45deg)}
+
+  /* الأزرار: أساسي معبّي، وثانوي بإطار */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 26px;border:1.5px solid var(--btn);border-radius:8px;background:var(--btn);color:var(--on-btn);font-weight:700;line-height:1.5;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+  .btn:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{border-radius:8px}
+  .btn.alt{background:transparent;color:var(--btn)}
+  .btn.alt:hover{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+  .btn.small{min-height:48px;padding:8px 20px;font-size:16px}
+  .btn svg{flex:none;width:17px;height:17px}
+  svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* القائمة */
+  nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav .btn{flex:none;white-space:nowrap}
+  nav .wrap{display:flex;align-items:center;gap:12px;height:72px}
+  .logo{display:inline-flex;align-items:baseline;gap:5px;padding-block:9px;direction:ltr;font-family:'Alexandria',sans-serif;font-weight:600;font-size:27px;line-height:1;letter-spacing:-.02em;text-decoration:none}
+  .links{display:flex;gap:4px 30px;margin-inline:32px auto}
+  .links a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-block:2px solid transparent}
+  .links a:hover{color:var(--ink)}
+  .links a.active{color:var(--ink);border-bottom-color:var(--ok)}
+  .icon-btn{display:none;flex:none;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;border-radius:8px;cursor:pointer}
+  .icon-btn:hover{background:var(--soft)}
+  .icon-btn svg{width:23px;height:23px}
+  .js .theme-btn{display:flex}
+  .theme-btn .day,[data-theme="dark"] .theme-btn .moon,.menu-btn .close,.menu-btn[aria-expanded="true"] .open{display:none}
+  [data-theme="dark"] .theme-btn .day,.menu-btn[aria-expanded="true"] .close{display:block}
+
+  /* الواجهة */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(36px,4.5vw,64px) 0}
+  .lead{font-size:18px;color:var(--muted);max-width:33em;margin:20px 0 32px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-note{margin-top:22px;font-size:15px;color:var(--muted)}
+  .shots{position:relative;overflow:hidden;height:clamp(400px,40vw,540px);background:var(--soft);border-radius:12px}
+  .shots .wide{position:absolute;top:48px;right:120px;width:880px;max-width:none;border:1px solid var(--line);border-radius:8px}
+  .shots .tall{position:absolute;right:40px;bottom:-64px;width:clamp(170px,16vw,212px);border:6px solid #12161d;border-radius:26px}
+
+  /* الأعمال */
+  .sec-head{margin-bottom:clamp(32px,4vw,52px)}
+  .sec-head p{color:var(--muted);margin-top:8px;max-width:38em}
+  .project{display:grid;gap:28px clamp(28px,5vw,64px)}
+  .project + .project{margin-top:clamp(48px,6vw,80px);padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+  /* زر زيارة المشروع: أخضر فاتح، ويولي أخضر كامل (أغمق درجة من الشعار باش الأبيض يتقرا) */
+  .project .btn{background:var(--visit);border-color:transparent;color:var(--visit-ink)}
+  .project .btn:is(:hover,:focus-visible){background:var(--visit-hover);border-color:transparent;color:#fff}
+  .project h3{font-size:clamp(22px,2.1vw,28px)}
+  .project .sub{font-weight:700;margin-bottom:12px}
+  .project p{max-width:38em}
+  .project .stack{color:var(--muted);font-size:15px;margin-block:16px 20px}
+  .shot{position:relative;overflow:hidden;background:var(--soft);border-radius:12px;padding:clamp(18px,3.4vw,44px) clamp(18px,3.4vw,44px) 0}
+  .shot img{width:100%;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
+  .p-hatli .shot{padding-inline-start:clamp(100px,24vw,310px)}
+  /* الصورتين مقصوصات في مساحة فاضية، مش في نص كلام */
+  .p-hatli .shot img:not(.tall){aspect-ratio:1600/840;object-fit:cover;object-position:top}
+  .p-hatli .shot .tall{position:absolute;right:clamp(16px,5vw,64px);bottom:0;box-sizing:content-box;width:clamp(80px,calc(18vw - 12px),208px);aspect-ratio:585/1112;object-fit:cover;object-position:top;border:6px solid #12161d;border-bottom:0;border-radius:26px 26px 0 0}
+  .p-hatli .info{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,64px)}
+  .p-net{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
+  .p-gdra{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center}
+  .p-gdra .shot{order:1}
+  .feat{display:grid;align-content:start}
+  .feat li{padding-block:11px;border-top:1px solid var(--line)}
+  .p-net .feat{margin-top:18px}
+
+  /* الخدمات */
+  .services,.questions{background:var(--soft)}
+  .svc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:8px 32px;align-items:center;padding-block:20px;border-top:1px solid var(--line)}
+  .svc:last-child{border-bottom:1px solid var(--line)}
+  .svc p{color:var(--muted)}
+
+  /* آلية العمل: أربع نقاط، والمنجز منها أخضر */
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px}
+  .marks{display:flex;gap:10px;height:20px;align-items:center;padding-inline-start:3px;margin-bottom:16px;font-size:28px}
+  .marks .nuqta{background:var(--line)}
+  .steps li:nth-child(1) .nuqta:nth-child(-n+1),
+  .steps li:nth-child(2) .nuqta:nth-child(-n+2),
+  .steps li:nth-child(3) .nuqta:nth-child(-n+3),
+  .steps li:nth-child(4) .nuqta{background:var(--ok)}
+  .steps p,.why p{color:var(--muted);margin-top:6px}
+
+  .why-sec{padding-top:0}
+  .why{padding-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(28px,5vw,64px);border-top:1px solid var(--line)}
+  .why ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+
+  /* الأسئلة */
+  .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(28px,5vw,64px);align-items:start}
+  .faq .ask{margin:12px 0 14px;color:var(--muted)}
+  details{border-top:1px solid var(--line)}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding-block:14px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";flex:none;width:10px;height:10px;margin-inline-end:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+  details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+  details p{color:var(--muted);padding-bottom:22px;max-width:38em}
+
+  /* التواصل: المساحة الكحلية الوحيدة في الصفحة */
+  .contact{background:var(--navy);color:var(--on-navy);--focus:#fff}
+  .cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px clamp(28px,5vw,80px);align-items:start}
+  .cta-text > p{font-size:18px;color:var(--navy-muted);margin:14px 0 28px;max-width:30em}
+  .contacts{display:grid;gap:12px;max-width:340px}
+  .contacts .btn{width:100%;justify-content:flex-start;gap:14px;min-height:56px;border-color:#fff;color:#fff}
+  .contacts .btn svg{width:22px;height:22px}
+  .contacts .btn[href]:hover{background:#fff;border-color:#fff;color:var(--navy)}
+  /* مازال ما عنده رقم أو رابط: إطار متقطع وكلمة «قريباً»، وما ينضغطش */
+  .contacts .btn:not([href]){background:transparent;border:1.5px dashed var(--navy-muted);color:var(--navy-muted);cursor:default;transform:none}
+  .contacts .soon{margin-inline-start:auto;font-size:15px;font-weight:400}
+  .contacts [href] .soon{display:none}
+  .brief{display:none;background:var(--bg);color:var(--ink);--focus:var(--btn);border-radius:12px;padding:clamp(20px,3.2vw,36px)}
+  .js .brief{display:grid;gap:24px}
+  fieldset{border:0}
+  legend,.lbl{display:block;font-weight:700;margin-bottom:10px}
+  .opt{font-weight:400;color:var(--muted);font-size:15px}
+
+  /* الاختيارات: دائرة فاضية، ولما تختار تولي خضراء بعلامة صح */
+  .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .choices label{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:1.5px solid var(--field);border-radius:8px;font-size:16px;line-height:1.5;cursor:pointer}
+  .choices label:hover{background:var(--soft)}
+  .choices input{appearance:none;flex:none;display:grid;place-content:center;width:24px;height:24px;border:2px solid var(--field);border-radius:50%;background:var(--bg);cursor:pointer}
+  .choices input::before{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--on-ok);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);visibility:hidden}
+  .choices input:checked{background:var(--ok);border-color:var(--ok)}
+  .choices input:checked::before{visibility:visible}
+  .choices label:has(:checked){border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+  .choices label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+  .choices input:focus-visible{outline:0;border-radius:50%}
+
+  .field{width:100%;min-height:52px;background:var(--bg);border:1.5px solid var(--field);border-radius:8px;padding:10px 14px}
+  .field:focus-visible{outline-offset:1px;border-radius:8px}
+  .field::placeholder{color:var(--muted);opacity:1}
+  textarea.field{display:block;min-height:104px;resize:vertical}
+  .preview{background:var(--soft);border-radius:8px;padding:14px 18px}
+  .preview small{color:var(--muted);font-size:15px}
+  .preview p{white-space:pre-line;overflow-wrap:anywhere}
+  .status:empty{display:none}
+
+  footer{padding-block:28px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+  footer .logo{color:var(--ink)}
+
+  @media (max-width:960px){
+    .hero .wrap,.p-hatli .info,.p-gdra,.p-net,.why,.faq,.cta{grid-template-columns:minmax(0,1fr)}
+    .shots{height:clamp(290px,56vw,460px)}
+    .shots .wide{width:min(880px,120vw);top:clamp(24px,5vw,48px);right:clamp(64px,16vw,130px)}
+    .shots .tall{right:clamp(18px,5vw,40px);width:clamp(124px,24vw,190px)}
+    .p-gdra .shot{order:0}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:820px){
+    nav .wrap{height:64px;gap:4px}
+    nav .logo{margin-left:auto}
+    nav .btn.small{min-height:44px;padding:6px 16px;margin-inline-end:4px}
+    .js .menu-btn{display:flex}
+    .js .links{display:none}
+    .js .links.open{display:flex;flex-direction:column;gap:0;position:absolute;top:64px;inset-inline:0;margin:0;background:var(--bg);padding:4px 20px 16px;border-bottom:1px solid var(--line)}
+    .links.open a{min-height:52px;color:var(--ink);border:0;border-bottom:1px solid var(--line)}
+    .links.open a:last-child{border-bottom:0}
+    .links.open a.active{font-weight:700}
+    .svc{grid-template-columns:minmax(0,1fr) auto}
+    .svc p{grid-column:1/-1;grid-row:2}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .lead,.cta-text > p{font-size:17px}
+    .hero-actions .btn,.brief .btn{width:100%}
+    .svc{grid-template-columns:minmax(0,1fr)}
+    .svc p{grid-row:auto}
+    .svc .btn{justify-self:start;margin-top:6px}
+    .steps,.why ul{grid-template-columns:minmax(0,1fr);gap:28px}
+    .shots .tall{border-width:4px;border-radius:18px}
+    .p-hatli .shot .tall{border-width:4px 4px 0;border-radius:18px 18px 0 0}
+  }
+  @media (max-width:480px){.p-hatli .shot .tall{width:calc(22vw - 8px);aspect-ratio:585/788}}
+  @media (max-width:400px){.choices{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:350px){nav .btn.small{padding-inline:9px;font-size:15px;margin-inline-end:0}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">انتقل إلى المحتوى</a>
+
+<nav aria-label="القائمة الرئيسية">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="dot، الصفحة الرئيسية">dot<i class="nuqta"></i></a>
+    <div class="links" id="links">
+      <a href="#work">أعمالنا</a>
+      <a href="#services">الخدمات</a>
+      <a href="#process">آلية العمل</a>
+      <a href="#faq">الأسئلة</a>
+    </div>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="الوضع الداكن" aria-pressed="false">
+      <svg class="day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+    </button>
+    <a href="#contact" class="btn small">ابدأ مشروعك</a>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-controls="links" aria-expanded="false">
+      <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>مواقع وأنظمة يعتمد عليها الناس في عملهم</h1>
+      <p class="lead">نحن <bdi>DOT</bdi>، أسسها سالم الفرجاني في بنغازي. نصمم ونبرمج المواقع التعريفية والمنصات المتكاملة، من الفكرة حتى إطلاق الموقع على نطاقك الخاص.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">حدّثنا عن مشروعك</a>
+        <a href="#work" class="btn alt">اطّلع على أعمالنا</a>
+      </div>
+      <p class="hero-note">عرض السعر بدون التزام، والمتابعة مستمرة بعد التسليم.</p>
+    </div>
+    <div class="shots">
+      <img class="wide" fetchpriority="high" src="assets/netgo.webp" width="1600" height="950" alt="الصفحة الرئيسية لنظام Net Go لإدارة الزبائن والخطوط">
+      <img class="tall" src="assets/hatli-mobile.webp" width="585" height="1200" alt="منصة هاتلي على الهاتف">
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>مشاريع حقيقية تعمل على أرض الواقع</h2>
+      <p>جميع المشاريع المعروضة هنا منشورة، ويمكنك زيارتها وتجربتها بنفسك.</p>
+    </div>
+
+    <article class="project p-hatli">
+      <div class="shot">
+        <img src="assets/hatli.webp" width="1600" height="950" loading="lazy" alt="الصفحة الرئيسية لمنصة هاتلي على الحاسوب">
+        <img class="tall" src="assets/hatli-mobile.webp" width="585" height="1200" loading="lazy" alt="">
+      </div>
+      <div class="info">
+        <div>
+          <h3>هاتلي</h3>
+          <p class="sub">منصة توصيل في بنغازي، تعمل حالياً</p>
+          <p>نظام توصيل متكامل بثلاث واجهات: الشركات تطلب، والسائق يستلم ويوصل، والإدارة تتحكم في كل شيء. بُني من الصفر حتى أصبح منشوراً على خادم خاص ويخدم عملاء حقيقيين.</p>
+          <p class="stack"><bdi>Next.js</bdi>، <bdi>NestJS</bdi>، <bdi>PostgreSQL</bdi>، <bdi>Mapbox</bdi>، <bdi>PWA</bdi>، <bdi>Ubuntu VPS</bdi></p>
+          <a href="https://hatli.ly" target="_blank" rel="noopener" class="btn alt small">جرّب هاتلي كزائر<svg viewBox="0 0 24 24" role="img" aria-label="(يفتح في نافذة جديدة)"><path d="M17 17L7 7M7 15V7h8"/></svg></a>
+        </div>
+        <ul class="feat">
+          <li>تتبع السائق على الخريطة لحظة بلحظة</li>
+          <li>محافظ إلكترونية وكشوف حساب وعمولات تلقائية</li>
+          <li>لوحة تحكم كاملة للإدارة مع سجل لكل العمليات</li>
+          <li>يُثبَّت كتطبيق على الهاتف والحاسوب مع دعم الإشعارات</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project p-net">
+      <div class="shot"><img src="assets/netgo.webp" width="1600" height="950" loading="lazy" alt="لوحة Net Go: بحث عن الزبائن وعدد الخطوط والمشاكل المفتوحة"></div>
+      <div class="info">
+        <h3><bdi>Net Go</bdi></h3>
+        <p class="sub">نظام لإدارة الزبائن والخطوط</p>
+        <p>نقل عمل الشركة من الأسلوب التقليدي إلى نظام رقمي منظم. بيانات الزبائن وخطوطهم ومشاكلهم محفوظة في مكان واحد، فيصل صاحب العمل إلى أي معلومة دون الرجوع إلى الدفاتر.</p>
+        <ul class="feat">
+          <li>ملف لكل زبون يضم جميع أرقامه</li>
+          <li>بحث بالاسم أو بأي جزء من الرقم</li>
+          <li>تسجيل مشاكل الخطوط ومتابعتها</li>
+          <li>قائمة بالشرائح التي تحتاج إلى تجديد هذا الشهر</li>
+        </ul>
+        <p class="stack"><bdi>HTML</bdi>، <bdi>CSS</bdi>، <bdi>JavaScript</bdi>، <bdi>GitHub Pages</bdi></p>
+        <a href="https://salmbdw03-star.github.io/Hamdy/" target="_blank" rel="noopener" class="btn alt small">زيارة Net Go<svg viewBox="0 0 24 24" role="img" aria-label="(يفتح في نافذة جديدة)"><path d="M17 17L7 7M7 15V7h8"/></svg></a>
+      </div>
+    </article>
+
+    <article class="project p-gdra">
+      <div class="shot"><img src="assets/gdra.webp" width="1600" height="950" loading="lazy" alt="الصفحة الرئيسية لموقع إدارة الروبوتات والذكاء الاصطناعي"></div>
+      <div class="info">
+        <h3>إدارة الروبوتات والذكاء الاصطناعي</h3>
+        <p class="sub">الاتحاد العام لطلبة ليبيا</p>
+        <p>موقع تعريفي يعرض أعمال الإدارة ونشاطاتها وخدماتها، ومنصتها للشباب التقني.</p>
+        <p class="stack"><bdi>HTML</bdi>، <bdi>CSS</bdi>، <bdi>JavaScript</bdi></p>
+        <a href="https://gdra.ly" target="_blank" rel="noopener" class="btn alt small">زيارة gdra.ly<svg viewBox="0 0 24 24" role="img" aria-label="(يفتح في نافذة جديدة)"><path d="M17 17L7 7M7 15V7h8"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>كيف يمكننا خدمتك؟</h2>
+      <p>من صفحة بسيطة تعرّف بنشاطك، إلى نظام متكامل يدير شركتك.</p>
+    </div>
+    <div>
+      <div class="svc">
+        <h3>مواقع تعريفية</h3>
+        <p>موقع يعرّف بشركتك أو محلك أو مشروعك، سريع وواضح، ويظهر باحترافية على الهاتف.</p>
+        <a href="#contact" class="btn alt small" data-type="site" aria-label="اطلب خدمة المواقع التعريفية">اطلب الخدمة</a>
+      </div>
+      <div class="svc">
+        <h3>أنظمة ومنصات ويب</h3>
+        <p>أنظمة فيها حسابات ولوحة تحكم وقاعدة بيانات، مثل أنظمة الطلبات والحجوزات والإدارة.</p>
+        <a href="#contact" class="btn alt small" data-type="system" aria-label="اطلب خدمة الأنظمة والمنصات">اطلب الخدمة</a>
+      </div>
+      <div class="svc">
+        <h3>تطبيقات ويب قابلة للتثبيت</h3>
+        <p>يُثبَّت موقعك كأيقونة على الهاتف ويرسل الإشعارات، دون الحاجة إلى نشره في المتاجر.</p>
+        <a href="#contact" class="btn alt small" data-type="app" aria-label="اطلب خدمة تطبيقات الويب">اطلب الخدمة</a>
+      </div>
+      <div class="svc">
+        <h3>تطوير وإصلاح مواقع</h3>
+        <p>لديك موقع قديم أو يعاني من مشكلات؟ نحدّثه ونصلحه ونضيف إليه ما ينقصه.</p>
+        <a href="#contact" class="btn alt small" data-type="fix" aria-label="اطلب خدمة تطوير المواقع وإصلاحها">اطلب الخدمة</a>
+      </div>
+      <div class="svc">
+        <h3>النطاق والاستضافة والنشر</h3>
+        <p>نساعدك في حجز نطاق <bdi>.ly</bdi>، ونرفع الموقع على الخادم، ونفعّل الحماية HTTPS.</p>
+        <a href="#contact" class="btn alt small" data-type="host" aria-label="اطلب خدمة النطاق والاستضافة">اطلب الخدمة</a>
+      </div>
+      <div class="svc">
+        <h3>متابعة بعد التسليم</h3>
+        <p>نبقى على تواصل معك بعد الإطلاق، ونجري التعديلات التي تحتاجها.</p>
+        <a href="#contact" class="btn alt small" data-type="fix" aria-label="اطلب خدمة المتابعة">اطلب الخدمة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>من الفكرة إلى الإطلاق، خطوة بخطوة</h2></div>
+    <ol class="steps">
+      <li><div class="marks" aria-hidden="true"><i class="nuqta"></i><i class="nuqta"></i><i class="nuqta"></i><i class="nuqta"></i></div><h3>نستمع إليك</h3><p>نتعرّف على نشاطك وأهدافك، وما تتطلع إليه من الموقع، ومن سيستخدمه.</p></li>
+      <li><div class="marks" aria-hidden="true"><i class="nuqta"></i><i class="nuqta"></i><i class="nuqta"></i><i class="nuqta"></i></div><h3>نخطط ونصمم</h3><p>نحدد الصفحات والمزايا كاملة، وتطّلع على شكل الموقع قبل البدء بالبرمجة.</p></li>
+      <li><div class="marks" aria-hidden="true"><i class="nuqta"></i><i class="nuqta"></i><i class="nuqta"></i><i class="nuqta"></i></div><h3>نبرمج ونختبر</h3><p>تتابع سير العمل أولاً بأول، وتبدي ملاحظاتك لنأخذها بعين الاعتبار.</p></li>
+      <li><div class="marks" aria-hidden="true"><i class="nuqta"></i><i class="nuqta"></i><i class="nuqta"></i><i class="nuqta"></i></div><h3>نطلق ونتابع</h3><p>ننشر الموقع على نطاقك الخاص، ونبقى معك بعد التسليم.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-sec">
+  <div class="wrap">
+    <div class="why">
+      <h2>ما يميزنا</h2>
+      <ul>
+        <li><h3>أعمال حقيقية</h3><p>منصة هاتلي تعمل حالياً ويستخدمها عملاء حقيقيون، لذا ندرك ما يتطلبه موقع يتحمل ضغط العمل الفعلي.</p></li>
+        <li><h3>نفهم السوق الليبي</h3><p>نبني وفق طبيعة العمل المحلية: واتساب، والدفع اليدوي، وخرائط بنغازي.</p></li>
+        <li><h3>تصميم خاص بك</h3><p>يُصمَّم كل موقع وفق هوية صاحبه، دون قوالب جاهزة.</p></li>
+        <li><h3>تواصل مباشر</h3><p>تتواصل مع المطوّر مباشرة، دون وسيط أو انتظار.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="questions">
+  <div class="wrap faq">
+    <div>
+      <h2>الأسئلة الشائعة</h2>
+      <p class="ask">لديك سؤال آخر؟</p>
+      <a href="#contact" class="btn alt small">تواصل معنا</a>
+    </div>
+    <div>
+      <details open><summary>كم يستغرق إنجاز الموقع؟</summary><p>يعتمد ذلك على حجمه؛ فالموقع التعريفي يستغرق أياماً، بينما يحتاج النظام المتكامل وقتاً أطول. وبعد التعرّف على متطلباتك نحدد لك مدة واضحة.</p></details>
+      <details><summary>كم تبلغ التكلفة؟</summary><p>يعتمد السعر على عدد الصفحات والمزايا المطلوبة. تواصل معنا وحدّثنا عن مشروعك، وسنقدم لك عرض سعر واضحاً دون أي التزام.</p></details>
+      <details><summary>هل يمكنني تعديل الموقع بعد التسليم؟</summary><p>نعم، ويمكننا أيضاً إنشاء لوحة تحكم تعدّل منها المحتوى بنفسك إن احتجت إليها.</p></details>
+      <details><summary>هل يعمل الموقع على الهاتف؟</summary><p>بالتأكيد. تُصمَّم جميع المواقع للهاتف منذ البداية، لأن معظم الزوار يتصفحون من خلاله.</p></details>
+      <details><summary>هل تساعدونني في النطاق والاستضافة؟</summary><p>نعم، نساعدك في الاختيار والحجز، ثم نرفع الموقع ونفعّل HTTPS.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap cta">
+    <div class="cta-text">
+      <h2>لديك فكرة؟ يسعدنا تحويلها إلى واقع</h2>
+      <p>اختر ما تحتاجه، وستُجهَّز الرسالة تلقائياً. وسنعود إليك برؤية واضحة وعرض سعر.</p>
+      <!-- أزرار التواصل: الأرقام والروابط تتعبى في CONTACT، أول السكربت تحت -->
+      <ul class="contacts">
+        <li><a class="btn alt small" data-contact="whatsapp" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.650-3.800a9 9 0 1 1 3.400 2.900L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>واتساب<span class="soon">قريباً</span></a></li>
+        <li><a class="btn alt small" data-contact="facebook" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>فيسبوك<span class="soon">قريباً</span></a></li>
+        <li><a class="btn alt small" data-contact="email" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6.500L2 7"/></svg>جيميل<span class="soon">قريباً</span></a></li>
+      </ul>
+    </div>
+    <form class="brief" id="brief">
+        <fieldset>
+          <legend>ما الذي تحتاجه؟ <span class="opt">(اختر خياراً واحداً)</span></legend>
+          <div class="choices">
+            <label><input type="radio" name="type" value="site" checked>موقع تعريفي</label>
+            <label><input type="radio" name="type" value="system">نظام أو منصة</label>
+            <label><input type="radio" name="type" value="app">تطبيق ويب</label>
+            <label><input type="radio" name="type" value="fix">تطوير أو إصلاح موقع</label>
+            <label><input type="radio" name="type" value="host">نطاق واستضافة</label>
+            <label><input type="radio" name="type" value="unsure">لست متأكداً</label>
+          </div>
+        </fieldset>
+        <div><label class="lbl" for="bName">اسمك <span class="opt">(اختياري)</span></label><input class="field" id="bName" autocomplete="name" maxlength="60"></div>
+        <div><label class="lbl" for="bIdea">فكرتك في سطرين <span class="opt">(اختياري)</span></label><textarea class="field" id="bIdea" maxlength="600" placeholder="مثال: لدي متجر وأرغب أن يتصفح العملاء المنتجات ويطلبوها"></textarea></div>
+        <div class="preview"><small>رسالتك الجاهزة:</small><p id="bPreview"></p></div>
+        <button class="btn" id="bSend" type="submit">انسخ الرسالة</button>
+        <p class="status" id="bStatus" role="status"></p>
+      </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">dot<i class="nuqta"></i></span>
+    <span>تصميم وتطوير سالم الفرجاني <span lang="en" dir="ltr">(Salem Alfarjani)</span>، <span id="yr">2026</span></span>
+  </div>
+</footer>
+
+<script>
+  // ╔══════════════════════════════════════════════════════════╗
+  //   بيانات التواصل: عبّي بين العلامتين '' هنا بس، واحفظ.
+  //   اللي تعبيه يتفعل زره، واللي تخليه فاضي يقعد «قريباً».
+  // ╚══════════════════════════════════════════════════════════╝
+  const CONTACT = {
+    whatsapp: '',  // الرقم:   '0912345678'  أو  '218912345678'
+    facebook: '',  // الرابط:  'https://facebook.com/اسم-الصفحة'
+    email:    ''   // الإيميل: 'name@gmail.com'
+  };
+
+  const $ = id => document.getElementById(id);
+  $('yr').textContent = new Date().getFullYear();
+
+  // قائمة الموبايل
+  const links = $('links'), menuBtn = $('menuBtn');
+  const setMenu = open => { links.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+  menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+  // القسم الحالي في القائمة
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.target.id) return;
+    document.querySelectorAll('#links a').forEach(a => {
+      if (a.hash !== '#' + e.target.id) return;
+      a.classList.toggle('active', e.isIntersecting);
+      if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('section').forEach(s => spy.observe(s));
+
+  // الوضع الفاتح والداكن (ولون شريط المتصفح معاه)
+  const root = document.documentElement;
+  const syncTheme = () => {
+    $('themeBtn').setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    $('themeColor').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+  $('themeBtn').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('dot-theme', root.dataset.theme); } catch {}  // يتذكر الاختيار
+    syncTheme();
+  });
+  syncTheme();
+
+  // الرسالة الجاهزة
+  const WANT = {
+    site: 'أرغب في موقع تعريفي.',
+    system: 'أرغب في نظام أو منصة ويب.',
+    app: 'أرغب في تطبيق ويب قابل للتثبيت على الهاتف.',
+    fix: 'لدي موقع وأرغب في تطويره أو إصلاحه.',
+    host: 'أحتاج إلى مساعدة في النطاق والاستضافة.',
+    unsure: 'لدي فكرة وأرغب في معرفة ما يناسبني.'
+  };
+  const brief = $('brief'), status = $('bStatus');
+  const message = () => {
+    const name = $('bName').value.trim(), idea = $('bIdea').value.trim();
+    return 'السلام عليكم' + (name ? '، أنا ' + name : '') + '.\n' + WANT[brief.elements.type.value] + (idea ? '\nالفكرة: ' + idea : '');
+  };
+  // يقبل الرقم المحلي (091...) والدولي (+218 أو 00218) ويوحّدهم
+  const waNumber = CONTACT.whatsapp.replace(/\D/g, '').replace(/^00/, '').replace(/^0/, '218');
+  const waLink = () => 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(message());
+  const refresh = () => {
+    $('bPreview').textContent = message();
+    status.textContent = '';
+    if (waNumber) document.querySelector('[data-contact="whatsapp"]').href = waLink();  // الزر ياخذ آخر رسالة
+  };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const t = document.createElement('textarea');
+    t.value = text; t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t); t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    t.remove();
+    return ok;
+  }
+  brief.addEventListener('input', refresh);
+  brief.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (waNumber) { window.open(waLink(), '_blank', 'noopener'); return; }
+    const ok = await copy(message());
+    status.textContent = ok
+      ? 'تم النسخ ✓ احتفظ بالرسالة، وسننشر رقم واتساب هنا قريباً.'
+      : 'تعذّر النسخ تلقائياً. حدّد نص الرسالة أعلاه وانسخه.';
+  });
+  document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => {
+    brief.elements.type.value = a.dataset.type;
+    refresh();
+  }));
+
+  // تفعيل أزرار التواصل اللي تعبت بياناتها
+  if (waNumber) $('bSend').textContent = 'أرسل عبر واتساب';
+  const LINKS = {
+    whatsapp: waNumber && waLink(),
+    facebook: CONTACT.facebook.trim(),
+    email: CONTACT.email.trim() && 'mailto:' + CONTACT.email.trim()
+  };
+  document.querySelectorAll('[data-contact]').forEach(a => {
+    const key = a.dataset.contact;
+    if (!LINKS[key]) return;
+    a.href = LINKS[key];
+    a.removeAttribute('role'); a.removeAttribute('aria-disabled');
+    if (key !== 'email') { a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  refresh();
+</script>
+</body>
+</html>
