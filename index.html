@@ -255,20 +255,75 @@
     .svc{grid-template-columns:minmax(0,1fr) auto}
     .svc p{grid-column:1/-1;grid-row:2}
   }
+  /* الهاتف: نفس تنسيق الحاسوب مصغّر (الأزرار جنب العناوين، وشبكات من عمودين) بدل عمود واحد طويل */
+  /* الهاتف: نفس تنسيق الحاسوب مصغّر (الأزرار جنب العناوين، وشبكات من عمودين) بدل عمود واحد طويل */
   @media (max-width:560px){
-    body{font-size:16px}
-    .lead,.cta-text > p{font-size:17px}
-    .hero-actions .btn,.brief .btn{width:100%}
-    .svc{grid-template-columns:minmax(0,1fr)}
-    .svc p{grid-row:auto}
-    .svc .btn{justify-self:start;margin-top:6px}
-    .steps,.why ul{grid-template-columns:minmax(0,1fr);gap:28px}
+    body{font-size:16px;line-height:1.75}
+    section{padding-block:52px}
+    .wrap{padding-inline:max(18px,env(safe-area-inset-left))}
+    h1{font-size:clamp(27px,8vw,34px)}
+    h2{font-size:clamp(23px,6.6vw,28px)}
+    h3{font-size:17px}
+    .sec-head{margin-bottom:26px}
+
+    .hero .wrap{padding-top:28px;gap:28px}
+    .lead,.cta-text > p{font-size:16px}
+    .lead{margin:12px 0 22px}
+    .hero-actions{gap:10px}
+    .hero-actions .btn{flex:1 1 auto;padding-inline:12px;font-size:15px;white-space:nowrap}
+    .hero-note{margin-top:14px;font-size:14px}
+    .shots{height:clamp(250px,74vw,340px)}
     .shots .tall{border-width:4px;border-radius:18px}
-    .p-hatli .shot .tall{border-width:4px 4px 0;border-radius:18px 18px 0 0}
+
+    /* المشاريع: صورة أكبر، والزر ديما آخر شي في كل مشروع */
+    .project{gap:20px}
+    .project + .project{margin-top:40px;padding-top:40px}
+    .project h3{font-size:21px}
+    .shot{padding:14px 14px 0}
+    .p-hatli .shot{padding-inline-start:14px}
+    .p-hatli .shot .tall{display:none}
+    .p-hatli .info{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+    .p-hatli .info > div{display:contents}
+    .p-hatli .feat{width:100%;margin-top:18px}
+    .p-hatli .stack{order:1}
+    .p-hatli .btn{order:2}
+    .feat li{padding-block:9px;font-size:15px}
+    .project .stack{font-size:14px;margin-block:14px 16px}
+
+    .svc{gap:4px 14px;padding-block:16px}
+    .svc p{font-size:15px}
+    .svc .btn{min-height:44px;padding:6px 14px;font-size:15px}
+
+    .steps,.why ul{gap:28px 20px}
+    .steps p,.why p{font-size:15px;line-height:1.7;margin-top:4px}
+    .marks{margin-bottom:10px;font-size:25px}
+    .why{gap:22px;padding-top:44px}
+
+    .faq{gap:22px}
+    .faq > div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}
+    .faq h2{width:100%}
+    .faq .ask{margin:0}
+    summary{min-height:56px;padding-block:12px;font-size:16px}
+    details p{font-size:15px;padding-bottom:18px}
+
+    .cta{gap:24px}
+    .cta-text > p{margin:8px 0 20px}
+    .contacts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:none}
+    .contacts .btn{flex-direction:column;justify-content:center;gap:4px;min-height:84px;padding:10px 6px;font-size:15px}
+    .contacts .soon{margin:0;font-size:13px;line-height:1.3}
+    .brief{padding:18px}
+    .js .brief{gap:20px}
+    .brief .btn{width:100%}
+    .choices{gap:8px}
+    .choices label{gap:9px;padding:6px 10px;font-size:15px;line-height:1.4}
+    .choices input{width:22px;height:22px}
+    footer{padding-block:20px}
+    footer .wrap{font-size:14px}
   }
-  @media (max-width:480px){.p-hatli .shot .tall{width:calc(22vw - 8px);aspect-ratio:585/788}}
-  @media (max-width:400px){.choices{grid-template-columns:minmax(0,1fr)}}
-  @media (max-width:350px){nav .btn.small{padding-inline:9px;font-size:15px;margin-inline-end:0}}
+  @media (max-width:350px){
+    nav .btn.small{padding-inline:9px;font-size:15px;margin-inline-end:0}
+    .choices{grid-template-columns:minmax(0,1fr)}
+  }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
 </style>
 </head>
@@ -300,7 +355,7 @@
   <div class="wrap">
     <div class="hero-text">
       <h1>مواقع وأنظمة يعتمد عليها الناس في عملهم</h1>
-      <p class="lead">نحن <bdi>DOT</bdi>،     . نصمم ونبرمج المواقع التعريفية والمنصات المتكاملة، من الفكرة حتى إطلاق الموقع على نطاقك الخاص</p>
+      <p class="lead">نحن <bdi>DOT</bdi>. نصمم ونبرمج المواقع التعريفية والمنصات المتكاملة، من الفكرة حتى إطلاق الموقع على نطاقك الخاص.</p>
       <div class="hero-actions">
         <a href="#contact" class="btn">حدّثنا عن مشروعك</a>
         <a href="#work" class="btn alt">اطّلع على أعمالنا</a>
