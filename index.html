@@ -53,6 +53,8 @@
 <script>
   // الداكن هو الافتراضي (data-theme فوق). اللي اختار الفاتح قبل يرجعله، قبل رسم الصفحة باش ما تومضش
   document.documentElement.classList.add('js');
+  // الحركة: بس لو الزائر ما طلبش تقليلها. بدون الكلاس هذا كل شي يظهر عادي من غير حركة
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
   try { if (localStorage.getItem('dot-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
 </script>
 <!-- الخطوط: تتحمّل من غير ما توقّف رسم الصفحة (مهم على النت الضعيف).
@@ -166,9 +168,11 @@
   .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .hero-actions .btn{padding-inline:12px}
   .hero-note{font-size:var(--fs-sm);color:var(--muted)}
-  .shots{position:relative;overflow:hidden;height:clamp(230px,56vw,600px);background:var(--soft);border-radius:var(--r-xl)}
-  .shots .wide{position:absolute;top:clamp(18px,4vw,56px);right:clamp(16px,6vw,96px);width:clamp(520px,86vw,1040px);max-width:none;border:1px solid var(--line);border-radius:var(--r-sm)}
-  .shots .tall{position:absolute;left:clamp(14px,6vw,96px);bottom:clamp(-140px,-6vw,-30px);width:clamp(104px,21vw,250px);border:clamp(4px,.6vw,7px) solid var(--frame);border-radius:clamp(16px,2.2vw,30px);box-shadow:var(--shadow)}
+  /* الإطار بنسبة ثابتة، والصورتين بالنسبة المئوية منه: نفس التكوين في كل الشاشات، بس مصغّر
+     (القيم مأخوذة من الكمبيوتر على 1280: إطار 1160×600) */
+  .shots{position:relative;overflow:hidden;aspect-ratio:1160/600;background:var(--soft);border-radius:var(--r-xl)}
+  .shots .wide{position:absolute;top:8.53%;right:6.62%;width:89.66%;max-width:none;border:1px solid var(--line);border-radius:var(--r-sm)}
+  .shots .tall{position:absolute;left:6.62%;bottom:-12.8%;width:21.55%;border:clamp(2px,.6vw,7px) solid var(--frame);border-radius:clamp(8px,2.2vw,30px);box-shadow:var(--shadow)}
   @media (min-width:900px){
     /* العنوان بعرض الصفحة كامل في سطرين، وتحته صف: الوصف يمين، والأزرار يسار */
     .hero-top{gap:var(--sp-4)}
@@ -186,8 +190,8 @@
   .projects{display:grid;gap:clamp(24px,4vw,48px)}
   .project{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden}
   .shot{position:relative;overflow:hidden;background:var(--soft);padding:clamp(16px,3.6vw,56px) clamp(16px,3.6vw,56px) 0}
-  /* الهاتف: صورة أطول مقصوصة من فوق يمين (وين يبدا الموقع العربي) باش تبان أكبر وتتقرا */
-  .shot img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top right;border:1px solid var(--line);border-bottom:0;border-radius:var(--r-sm) var(--r-sm) 0 0}
+  /* نفس النسبة ونفس القص في كل الشاشات: الهاتف يعرض نفس اللي يعرضه الكمبيوتر، بس أصغر */
+  .shot img{width:100%;aspect-ratio:1600/840;object-fit:cover;object-position:top;border:1px solid var(--line);border-bottom:0;border-radius:var(--r-sm) var(--r-sm) 0 0}
   .shot .tall{display:none}
   .info{display:grid;gap:var(--sp-3) var(--gutter);padding:clamp(20px,3.6vw,48px);grid-template-areas:"head" "feat" "foot"}
   .info .head{grid-area:head}
@@ -213,12 +217,11 @@
   .quote p{font-size:var(--fs-lead);max-width:34em}
   .quote footer{margin-top:6px;padding:0;font-size:var(--fs-sm);color:var(--muted)}
   @media (min-width:600px){
-    .shot img{aspect-ratio:1600/840;object-position:top}
     .project .btn{width:auto}
     .stack{flex:1 1 0}
     .feat li{font-size:1rem}
   }
-  @media (min-width:700px){
+  @media (min-width:600px){
     /* صورة الهاتف فوق صورة هاتلي، من غير ما تصغّر الصورة الكبيرة */
     .p-hatli .shot .tall{display:block;position:absolute;left:clamp(28px,6vw,96px);bottom:0;width:clamp(120px,15vw,188px);aspect-ratio:585/1112;border:6px solid var(--frame);border-bottom:0;border-radius:26px 26px 0 0;box-shadow:var(--shadow)}
   }
@@ -415,8 +418,37 @@
     .choices,.contacts{grid-template-columns:minmax(0,1fr)}
     .bar .btn{font-size:.8125rem;padding-inline:6px;gap:5px}
   }
+  /* ── الحركة: دخول الصفحة، وظهور الأقسام مع التمرير ──
+     transform وopacity بس (خفاف على الهاتف). تشتغل لما يكون .motion على <html>،
+     وبدونه (سكربت معطّل أو الزائر طالب تقليل الحركة) كل شي ظاهر من الأول.
+     الحركة من نقطة البداية للحالة العادية، وبعدها تنتهي وما تبقاش مركّبة على العنصر. */
+  @keyframes dot-rise{from{opacity:0;transform:translateY(var(--rise,16px))}}
+  @keyframes dot-hero{from{opacity:.01;transform:translateY(var(--rise,16px))}}   /* .01 مش صفر: باش المتصفح يحسب صورة وعنوان الواجهة مرسومين من أول لحظة */
+  @keyframes dot-fade{from{opacity:0}}
+  @keyframes dot-pop{from{opacity:0;scale:0}}                                      /* scale لوحده، باش ما يمسحش دوران المعيّن */
+  @media (prefers-reduced-motion:no-preference){
+    /* دخول الصفحة: العنوان، الوصف، الأزرار، الملاحظة بالتتابع، والصور معاهم. الكل يخلص في أقل من ثانية */
+    .motion .hero h1,.motion .hero .lead,.motion .hero-actions,.motion .hero-note{animation:dot-hero .55s var(--ease) backwards;animation-delay:calc(var(--o,0) * 80ms)}
+    .motion .hero .lead{--o:1}
+    .motion .hero-actions{--o:2}
+    .motion .hero-note{--o:3}
+    .motion .hero h1 .nuqta{animation:dot-pop .4s var(--ease) .4s backwards}
+    .motion .shots{--rise:24px;animation:dot-hero .7s var(--ease) .12s backwards}
+    .motion .shots .tall{animation:dot-rise .55s var(--ease) .35s backwards}
+
+    /* الظهور مع التمرير: مرة وحدة لكل عنصر. اللي يدخلوا مع بعض يتتابعوا (--i من السكربت) */
+    .motion .rv:not(.in){opacity:0}
+    .motion .rv.in{animation:dot-rise .6s var(--ease) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+    /* بطاقة المشروع: الإطار يبان، والصورة والكلام والمزايا والزر يتتابعوا وراه */
+    .motion .project.rv.in{animation-name:dot-fade;animation-duration:.45s}
+    .motion .project.in .shot{animation:dot-rise .6s var(--ease) .05s backwards}
+    .motion .project.in .shot .tall{animation:dot-rise .6s var(--ease) .4s backwards}
+    .motion .project.in .head{animation:dot-rise .55s var(--ease) .15s backwards}
+    .motion .project.in .feat{animation:dot-rise .55s var(--ease) .25s backwards}
+    .motion .project.in .foot{animation:dot-rise .55s var(--ease) .35s backwards}
+  }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
-  @media print{nav.top,.bar,.to-top,.brief{display:none !important}}
+  @media print{nav.top,.bar,.to-top,.brief{display:none !important}.rv{opacity:1 !important;animation:none !important}}
 </style>
 </head>
 <body>
@@ -741,6 +773,24 @@
     if (img.complete && img.src && !img.naturalWidth) broken(img);
     else img.addEventListener('error', () => broken(img), { once: true });
   });
+
+  // الظهور مع التمرير: كل عنصر يظهر أول ما يدخل الشاشة، مرة وحدة بس
+  if (document.documentElement.classList.contains('motion')) {
+    const wait = new Set();
+    const show = (el, i) => {
+      if (i == null) el.style.animation = 'none';   // عدّاه الزائر وهو فوق الشاشة: يظهر من غير حركة
+      else el.style.setProperty('--i', Math.min(i, 4));
+      el.classList.add('in'); wait.delete(el); io.unobserve(el);
+    };
+    const io = new IntersectionObserver(es => {
+      let k = 0;
+      es.forEach(e => { if (e.isIntersecting) show(e.target, k++); });
+      // القفز السريع (رابط من القائمة، أو تحديث في نص الصفحة) ممكن يعدّي عناصر من غير ما تتحسب: نظهّرها
+      wait.forEach(el => { if (el.getBoundingClientRect().bottom < 0) show(el); });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.sec-head, .project, .svc, .steps li, .why > div, .why li, .faq > div:first-child, .faq details, .cta-text, .brief')
+      .forEach(el => { el.classList.add('rv'); wait.add(el); io.observe(el); });
+  }
 
   // قائمة الموبايل
   const links = $('links'), menuBtn = $('menuBtn');
